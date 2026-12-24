@@ -16,9 +16,10 @@ public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Probability.ProductMeasure
 
 /-!
-# Finite statement surface for the unified Anderson manuscript
+# Statement surface for the unified Anderson manuscript
 See §2, [eq:model], [eq:radius], [bulk:scale], [bulk:tests],
-[bulk:counts], [bulk:fractional], [bulk:variation]. The final definitions are open goals.
+[bulk:counts], [bulk:fractional], [bulk:variation]. The statements defined here are proved in
+`Anderson2D/Statement/Main.lean`.
 -/
 
 @[expose] public section

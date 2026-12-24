@@ -540,7 +540,7 @@ private theorem combination_greenBound_instance :
 
 /-! ### Instances -/
 
-/- `BulkTheorem` is the goal of the project and has no instance here. -/
+/- `BulkTheorem` is a hypothesis here; it is proved in `Anderson2D/Statement/Main.lean`. -/
 example (h : BulkTheorem) : PlaneTarget := (targets_of_bulkTheorem h).2.2.2
 
 /- Every hypothesis of `greenBound_mono` at one point: side two, `M = 4`, two sites at

@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4, for Palomar (https://palomar-registry.org/). Second entry of this repository:
+# Comparator configuration `comparator-edge.json`. The entry on the bulk is described by `formalization.yaml` at the root.
+version: "v0.4"
+
+project:
+  name: "The localization scale of the planar Gaussian Anderson model across the band edges"
+  description: >-
+    A Lean 4 / Mathlib proof of the main results of Yang and Yin, "The localization scale of the planar
+    Gaussian Anderson model across the band edges" (hexagon:2612.03368). The model is H = A + lambda V on
+    the square lattice Z^2 and on periodic squares: A is the sum over the four neighbours and V has
+    independent standard real Gaussian entries. The radius r of a state is the smallest r such that some
+    square of radius r carries half of its mass. Put M = lambda^{-2},
+    B_lambda = 4 + (lambda^2/(2 pi)) log(1/lambda) and u = (B_lambda - |E|)/lambda^2, so that u > 0 points
+    into the band and u is of order log(1/lambda) at the free edge |E| = 4. All statements are for small
+    lambda (weak disorder) and hold at both edges.
+    Theorem 1: for u large, up to a fixed distance inside the free band, log(lambda r) is of order u, apart
+    from a fraction e^{-cu} of the states with smaller radius and a fraction exp(-e^{cu}) with larger
+    radius; for bounded u the radius is of order 1/lambda; for u -> -infinity with lambda^2 |u| -> 0, the
+    radius of a state sampled by intensity is asymptotic to r_sq/(lambda sqrt|u|), where r_sq comes from the
+    ground state of the planar cubic equation; on the plane the spectrum in |E| >= 4 - d_0 is almost surely
+    pure point, with simple eigenvalues and exponentially decaying eigenfunctions. Theorem 2: at each u the
+    law of lambda r has a limit with full support on (0,infinity), with a power rate of convergence.
+    Theorem 3: the profile of the density of states across the edge, its analyticity and monotonicity, and
+    its exponential rate -2/kappa_GN at the outer end. Corollaries 4 and 5: the scale at the inward edges and,
+    with the companion theorem on the bulk, one scale on the closed free band [-4,4]. Theorems 6 to 8 and
+    Corollary 9: rate, radius and profile of rare states outside the band, fixed and large exterior energies,
+    exponential decay, and localization on the whole axis for each sufficiently small lambda. Theorems 31,
+    33 and 34, Corollary 35 and Proposition 37: windows between the free and the shifted edge, counts of
+    eigenvalues, states of small radius, and transmission at the scattering width.
+    What is not proved. The standard conjecture for the planar Anderson model is that all states are
+    localized at every energy and every disorder strength, for general laws of the potential. This entry is
+    for Gaussian potentials and sufficiently small lambda, with constants that are not computed; it says
+    nothing about a given fixed disorder strength, strong disorder or other laws. The displayed bound (11.4) of the
+    paper, an estimate of arbitrary exponential order for states of small radius, is not among the proved
+    statements. Localization by itself is not the new point: see status.scope for the known results.
+    No result of another work is assumed. The proof uses the library Anderson2D of this repository, in
+    particular the bulk theorem registered as PALOMAR-2026-12-24-000232; everything else is proved from Mathlib.
+  authors:
+    - "Jun Yin"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jun Yin"
+
+classification:
+  arxiv: ["math.PR", "math-ph"]
+  msc2020: ["47B80", "81Q10", "82B44"]
+
+sources:
+  - title: "The localization scale of the planar Gaussian Anderson model across the band edges"
+    authors:
+      - "Fan Yang"
+      - "Jun Yin"
+    id: "hexagon:2612.03368"
+    type: "paper"
+    location: "https://hexagonmath.org/2612.03368"
+    relationship: "formalizes"
+    note: >-
+      Version 1 (draft of 16 December 2026). Theorem, equation and section numbers are those of this version.
+      Three small corrections of the text are listed in docs/PAPER-VS-LEAN-EDGE.md (Part II, "Three small
+      corrections of the text"): a constant after (23.11), and two definitions used before they are given. None changes
+      a numbered statement. Jun Yin, a co-author of the paper, is the author of the formalization.
+    license: "HEX 1.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-24-000232"
+    relationship: "companion entry, used in the proof"
+    note: >-
+      The formalization of the companion paper "The localization scale of the planar Gaussian Anderson model
+      throughout the bulk" (hexagon:2612.01988), in this repository (library Anderson2D, configuration
+      comparator.json). Its Theorem 1 gives the interior energies in Corollary 5 and Corollary 9, and the
+      library AndersonEdge uses many of its lemmas.
+  - id: "https://github.com/blueberryvertigo/gaussian-anderson-localization-lean"
+    relationship: "related result, independent development"
+    note: >-
+      Lean 4 formalization accompanying S. Barez, hexagon:2612.00422: exponential dynamical localization on
+      Z^2 on the whole spectrum for every fixed positive strength of Gaussian-smoothed disorder. It covers
+      every disorder strength; it does not give the size of the states or the density across the band edge,
+      which are the subject of this entry. Described from its README; no code of it is used here.
+
+status:
+  scope: >-
+    Formalized, without hypotheses: the main results of the paper, that is Theorems 1-3, Corollaries 4-5,
+    Theorems 6-8, Corollary 9, Theorems 31, 33 and 34, Corollary 35 and Proposition 37, on the plane and on
+    periodic squares. Theorem 33 and Corollary 35 are one proposition, so there are thirteen statements.
+    Not among the statements: the displayed bound (11.4), e^{-Du} with arbitrary D for the ratio of states with
+    radius below a small multiple of sqrt(M/u); and the intermediate results of the paper, some of which
+    have a weaker or different form in the library (docs/PAPER-VS-LEAN-EDGE.md). Not claimed by the paper or
+    here: a given fixed disorder strength, strong disorder, laws other than the Gaussian.
+    Relation to known results, as cited in the paper. The model goes back to Anderson (Phys. Rev. 109,
+    1958); the prediction in dimension two is that of Abrahams, Anderson, Licciardello and Ramakrishnan
+    (Phys. Rev. Lett. 42, 1979). Localization at large disorder or in extreme energy regimes is due to
+    Froehlich and Spencer (Comm. Math. Phys. 88, 1983), Froehlich, Martinelli, Scoppola and Spencer (Comm.
+    Math. Phys. 101, 1985) and Aizenman and Molchanov (Comm. Math. Phys. 157, 1993); near the edge for the
+    Bernoulli model in dimension two, to Ding and Smart (Invent. Math. 219, 2020). For every fixed positive
+    disorder in dimension two, pure point spectrum is proved in an OpenAI manuscript for uniform disorder,
+    and exponential dynamical localization by Barez for Gaussian-smoothed disorder (hexagon:2612.00422), which includes
+    the Gaussian model; the qualitative localization statements here are therefore not new. For the continuum operator
+    with white noise, Matsuda (arXiv:2011.09180) identified the density of states and its integrated lower
+    tail. What the paper adds is the size of the states and the density, with
+    their dependence on the energy and the disorder, through the edge of the free band on the lattice.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: a team of Claude agents (a dispatcher, provers on ticket worktrees, auditing agents and
+        a supervising agent) wrote the Lean code and the comparison document from the paper's source and a
+        work plan supplied with it, under the direction of Jun Yin, who fixed the goal. The
+        EdgeChallenge/EdgeSolution files and this file were also written with Claude. Two tickets name Opus 5.5
+        as their first prover; Fable 5.2 was used for mathematical supervision. The library Anderson2D was
+        written before, see formalization.yaml.
+      cost:
+        wall_time: "about 61 hours of active work between 2026-12-23 and 2026-12-26 (distinct clock hours with commits; 1342 commits in the work repository), without the library Anderson2D"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematical source is a paper by Fan Yang and Jun Yin. The Lean proofs were produced by AI agents.
+
+fidelity:
+  divergences: >-
+    None of the thirteen statements is weaker than the printed one. Theorem 7, Theorem 34 and Proposition 37
+    are stronger in stated points: Theorem 7 has an explicit rate for the radius zero; in Theorem 34 the
+    smallness of lambda does not depend on R, and on the plane the bound holds for every orthonormal family of
+    eigenfunctions; in Proposition 37 the constant C is chosen before A_0. The others are equivalent
+    formulations or, for Corollary 5, the same. The main
+    conventions: (1) "Sufficiently small lambda" is a threshold placed after the parameters on which it may
+    depend; limits along sequences are written with a tolerance, a neighbourhood and thresholds. (2) Bounds
+    on ratios are stated as products, with the denominator positive and finite, and bounds on densities as
+    inequalities of measures on Borel sets. (3) A sum over states takes, at each eigenvalue, the supremum
+    over its unit eigenvectors, which is the value at the eigenvector when the eigenvalue is simple. (4) On
+    the plane the spectral measures are the complex measures whose Stieltjes transforms are the
+    square-summable resolvent columns; their existence is proved. (5) Total functions: invertibility,
+    integrability, measurability or positivity is asserted where a junk value could matter. (6) "The spectrum
+    is R" is the statement that every nonempty open set of energies is charged by a diagonal spectral
+    measure. (7) Some intermediate statements are weaker in form than printed, and several proofs take a
+    different route; the main results are not affected. Details: docs/PAPER-VS-LEAN-EDGE.md.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The Lean proof of each ticket was audited by a separate auditing agent. A supervising agent compared the
+    definitions and the thirteen final statements with the paper. No independent human review has been
+    performed.
+
+alignment:
+  namespace: "AndersonEdge"
+  statements:
+    - source: "Theorem 1 [th:scales], (2.6), (2.7), (2.8) and the spectral statement"
+      lean: "AndersonEdge.thm1"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.ScalesTarget; proved in EdgeSolution.lean by AndersonEdge.scales_holds."
+    - source: "Theorem 2 [th:law], (2.9)"
+      lean: "AndersonEdge.thm2"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.LawTarget; proved in EdgeSolution.lean by AndersonEdge.law_holds."
+    - source: "Theorem 3 [th:density], (2.10), (2.11)"
+      lean: "AndersonEdge.thm3"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.DensityTarget; proved in EdgeSolution.lean by AndersonEdge.density_unconditional."
+    - source: "Corollary 4 [th:edge], (2.13)"
+      lean: "AndersonEdge.cor4"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.EdgeTarget; proved in EdgeSolution.lean by AndersonEdge.edge_holds."
+    - source: "Corollary 5 [cor:band], (2.15)"
+      lean: "AndersonEdge.cor5"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.BandTarget; proved in EdgeSolution.lean by AndersonEdge.band_holds."
+    - source: "Theorem 6 [main:rare], (2.16), (2.17)"
+      lean: "AndersonEdge.thm6"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.RareTarget; proved in EdgeSolution.lean by AndersonEdge.rare_holds."
+    - source: "Theorem 7 [main:lattice]"
+      lean: "AndersonEdge.thm7"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.LatticeTarget (stronger: with the rate of (7.2)); proved in EdgeSolution.lean by AndersonEdge.lattice_holds."
+    - source: "Theorem 8 [main:decay], (2.18) and (4.2)"
+      lean: "AndersonEdge.thm8"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.DecayTarget; proved in EdgeSolution.lean by AndersonEdge.decay_holds."
+    - source: "Corollary 9 [cor:global]"
+      lean: "AndersonEdge.cor9"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.GlobalTarget; proved in EdgeSolution.lean by AndersonEdge.global_holds."
+    - source: "Theorem 31 [tube:thm], (73.1), (73.2), (73.3)"
+      lean: "AndersonEdge.thm31"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.TubeTarget; proved in EdgeSolution.lean by AndersonEdge.tube_holds."
+    - source: "Theorem 33 [pow:main], (74.1), and Corollary 35 [flow:main], (74.4)"
+      lean: "AndersonEdge.thm33_cor35"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.WidthTarget; proved in EdgeSolution.lean by AndersonEdge.width_unconditional."
+    - source: "Theorem 34 [up:thm], (74.3)"
+      lean: "AndersonEdge.thm34"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.CoreTarget (stronger, see fidelity); proved in EdgeSolution.lean by AndersonEdge.core_unconditional."
+    - source: "Proposition 37 [up:dense]"
+      lean: "AndersonEdge.prop37"
+      module: "EdgeChallenge"
+      status: "proved"
+      note: "The statement is AndersonEdge.DenseTarget (stronger, see fidelity); proved in EdgeSolution.lean by AndersonEdge.denseAbsorption."
+
+acknowledgements: "Mathlib and the Lean community; Lean 4 (Lean FRO); Claude Code (Anthropic)."

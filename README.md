@@ -5,9 +5,21 @@ Lean 4 / Mathlib formalization of two papers by Fan Yang and Jun Yin on the loca
 | Paper | Formalization |
 |---|---|
 | *The localization scale of the planar Gaussian Anderson model throughout the bulk*, [hexagon:2612.01988](https://hexagonmath.org/2612.01988) (version 2, 14 December 2026) | **complete**: Theorem 1 and the two corollaries of Section 2, in this repository |
-| *The localization scale of the planar Gaussian Anderson model across the band edges*, [hexagon:2612.03368](https://hexagonmath.org/2612.03368) (version 1) | **in progress**, not in this repository yet |
+| *The localization scale of the planar Gaussian Anderson model across the band edges*, [hexagon:2612.03368](https://hexagonmath.org/2612.03368) (version 1, 16 December 2026) | **complete**: the main results, thirteen theorems, in this repository |
 
-The papers are on Hexagon and are not included here. The rest of this file is about the first one.
+The papers are on Hexagon and are not included here. Both formalizations use no hypothesis taken from another work.
+
+| | Bulk | Band edges |
+|---|---|---|
+| Library | `Anderson2D` | `AndersonEdge`, which imports `Anderson2D` |
+| Statements | [`Anderson2D/MainDefs.lean`](Anderson2D/MainDefs.lean) | [`AndersonEdge/MainDefs.lean`](AndersonEdge/MainDefs.lean) |
+| Statement and proof files | `Challenge.lean`, `Solution.lean` | `EdgeChallenge.lean`, `EdgeSolution.lean` |
+| Comparator configuration | `comparator.json` | `comparator-edge.json` |
+| Metadata | `formalization.yaml` | `edge/formalization.yaml` |
+| Paper and Lean compared | [`docs/PAPER-VS-LEAN.md`](docs/PAPER-VS-LEAN.md) | [`docs/PAPER-VS-LEAN-EDGE.md`](docs/PAPER-VS-LEAN-EDGE.md) |
+| Palomar registry | [PALOMAR-2026-12-24-000232](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000232&version=1) | not registered yet |
+
+# The bulk
 
 ## Main results
 
@@ -50,18 +62,7 @@ None. Every result of another work that the proof uses is proved in the library.
 
 ## Axioms
 
-The three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and no declaration of the library uses another axiom. There is no declared axiom, and no `sorry` outside `Challenge.lean`, which only states the three theorems. `Solution.lean` proves the same statements from the library, and `lake comparator` compares the two files (`comparator.json`).
-
-## Build
-
-The toolchain is Lean `v4.37.0-rc1` (file `lean-toolchain`) with Mathlib at the tag `v4.37.0-rc1`.
-
-```
-lake exe cache get
-lake build
-```
-
-The library has about 1.1 million lines; a full build takes several hours. `Anderson2D/Statement/Main.lean` contains checked examples that instantiate the clauses of the closed theorems at concrete points. `Anderson2D/Statement/RunInstance.lean` contains one evolution on a large torus on which the estimates of the proof hold together.
+The three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and no declaration of the library uses another axiom. There is no declared axiom, and no `sorry` outside `Challenge.lean` and `EdgeChallenge.lean`, which only state the theorems. `Solution.lean` proves the same statements from the library, and `lake comparator` compares the two files (`comparator.json`).
 
 ## The paper and the Lean library
 
@@ -69,6 +70,61 @@ The Lean code follows the text of version 2 of the paper with 26 corrections. On
 
 [`docs/PAPER-VS-LEAN.md`](docs/PAPER-VS-LEAN.md) compares the two in detail: what is proved, every difference between the Lean statements and the printed ones, the 26 corrections (Section 3.7), and where the Lean proof takes a different route.
 
-## License
+# The band edges
+
+The model is the same. The variance of the potential is $\lambda^2=1/M$. With
+
+$$B_\lambda=4+\frac{\lambda^2}{2\pi}\log\frac1\lambda,\qquad u=\frac{B_\lambda-|E|}{\lambda^2},$$
+
+$\log(\lambda r)$ has order $u$ as $u\to+\infty$, uniformly up to a fixed distance inside the free band. For bounded $u$ the typical radius has order $1/\lambda$, with a limiting law of full support on $(0,\infty)$ at each $u$. As $u\to-\infty$ with $\lambda^2|u|\to0$, the radius of a state sampled by intensity is asymptotic to $r_\square/(\lambda\sqrt{|u|})$, where $r_\square$ comes from the ground state of the planar cubic equation.
+
+The thirteen statements are closed propositions in [`AndersonEdge/MainDefs.lean`](AndersonEdge/MainDefs.lean), which imports only Mathlib and contains every definition that their meaning depends on. The theorems have no hypotheses.
+
+| Paper | Proposition | Theorem | File | In `EdgeChallenge.lean` |
+|---|---|---|---|---|
+| Theorem 1: the scales of the radius through the edge | `ScalesTarget` | `scales_holds` | `AndersonEdge/Public/Main.lean` | `thm1` |
+| Theorem 2: the law of the radius | `LawTarget` | `law_holds` | `AndersonEdge/Public/Final.lean` | `thm2` |
+| Theorem 3: the density of states | `DensityTarget` | `density_unconditional` | `AndersonEdge/Public/Main.lean` | `thm3` |
+| Corollary 4: inward band edges | `EdgeTarget` | `edge_holds` | `AndersonEdge/Public/Main.lean` | `cor4` |
+| Corollary 5: uniform scale on the closed free band | `BandTarget` | `band_holds` | `AndersonEdge/Public/Main.lean` | `cor5` |
+| Theorem 6: rare states in arbitrary windows | `RareTarget` | `rare_holds` | `AndersonEdge/Plane/Rare.lean` | `thm6` |
+| Theorem 7: fixed and increasing exterior energies | `LatticeTarget` | `lattice_holds` | `AndersonEdge/High/Lattice.lean` | `thm7` |
+| Theorem 8: exponential decay | `DecayTarget` | `decay_holds` | `AndersonEdge/Decay/Theorem.lean` | `thm8` |
+| Corollary 9: a bound for all energies | `GlobalTarget` | `global_holds` | `AndersonEdge/Public/Main.lean` | `cor9` |
+| Theorem 31: windows between the two edges | `TubeTarget` | `tube_holds` | `AndersonEdge/Tube/Main.lean` | `thm31` |
+| Theorem 33 and Corollary 35: counts up to the free edge | `WidthTarget` | `width_unconditional` | `AndersonEdge/Public/Main.lean` | `thm33_cor35` |
+| Theorem 34: fixed windows and small radii | `CoreTarget` | `core_unconditional` | `AndersonEdge/Public/Main.lean` | `thm34` |
+| Proposition 37: transmission at the scattering width | `DenseTarget` | `denseAbsorption` | `AndersonEdge/Dense/Main.lean` | `prop37` |
+
+## What is not proved
+
+- The theorems are for Gaussian potentials and weak disorder, with constants that are not computed. They say nothing about a given fixed disorder strength, strong disorder or other laws of the potential.
+- The displayed bound (11.4) of the paper is not among the proved statements.
+
+## External inputs
+
+None. Every result of another work that the proof uses is proved in `AndersonEdge`, in `Anderson2D`, or in Mathlib.
+
+## Axioms
+
+The thirteen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. There is no declared axiom. `EdgeSolution.lean` proves the statements of `EdgeChallenge.lean` from the library, and `lake comparator` compares the two files (`comparator-edge.json`).
+
+## The paper and the Lean library
+
+[`docs/PAPER-VS-LEAN-EDGE.md`](docs/PAPER-VS-LEAN-EDGE.md) compares the two in detail: what is proved, every kind of difference between the Lean statements and the printed ones, and where the Lean proof takes a different route. Three small corrections of the text are listed there; none changes a numbered statement.
+
+# Build
+
+The toolchain is Lean `v4.37.0-rc1` (file `lean-toolchain`) with Mathlib at the tag `v4.37.0-rc1`.
+
+```
+lake exe cache get
+lake build                                          # the bulk: Anderson2D, Challenge, Solution
+lake build AndersonEdge EdgeChallenge EdgeSolution  # the band edges
+```
+
+`Anderson2D` has about 1.1 million lines and `AndersonEdge` about 0.9 million; a full build takes several hours. `Anderson2D/Statement/Main.lean` contains checked examples that instantiate the clauses of the closed theorems at concrete points, and `Anderson2D/Statement/RunInstance.lean` one evolution on a large torus on which the estimates of the proof hold together. The files in `AndersonEdge/Public/Inst/` and the examples next to the other main theorems do the same for the band edges.
+
+# License
 
 The code is released under the Apache License 2.0; see [`LICENSE`](LICENSE). The license covers this repository only, not the two papers.

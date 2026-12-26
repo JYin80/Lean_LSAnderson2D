@@ -22,3 +22,14 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# The second paper: hexagon:2612.03368, configuration `comparator-edge.json`.
+# Not built by default: `lake build AndersonEdge EdgeChallenge EdgeSolution`.
+[[lean_lib]]
+name = "AndersonEdge"
+
+[[lean_lib]]
+name = "EdgeChallenge"
+
+[[lean_lib]]
+name = "EdgeSolution"

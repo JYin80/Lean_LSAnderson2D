@@ -1,3 +1,4 @@
+# The bulk entry: libraries Anderson2D, Challenge, Solution (the default targets).
 name: Lean Action CI
 
 on:
@@ -50,7 +51,7 @@ jobs:
       - name: Run the toolchain's lake comparator
         run: |
           set -o pipefail
-          ./scripts/verify-comparator.sh 2>&1 | tee "$RUNNER_TEMP/comparator.log"
+          ./scripts/verify-comparator.sh comparator.json 2>&1 | tee "$RUNNER_TEMP/comparator.log"
       - name: On a mismatch, print the constant from both sides
         if: failure()
         run: |

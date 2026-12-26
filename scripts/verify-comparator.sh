@@ -10,6 +10,8 @@ set -euo pipefail
 # `lean-toolchain`, which Palomar requires to be v4.35.0-rc2 or later.
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
+# Configuration to check: comparator.json (bulk, the default) or comparator-edge.json.
+source_config=${1:-comparator.json}
 
 for required_command in bwrap lake lean python3; do
   if ! command -v "$required_command" >/dev/null 2>&1; then
@@ -29,11 +31,11 @@ for tool in lake leanexport leanchecker nanoda_bin con-ron; do
 done
 
 # Palomar ignores `enable_nanoda` and rejects `external_kernels` in a submitted
-# comparator.json: it registers the toolchain's bundled kernels itself. This
+# configuration: it registers the toolchain's bundled kernels itself. This
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - comparator.json "$config" "$prefix" <<'PY'
+python3 - "$source_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib
 import sys

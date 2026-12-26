@@ -1,0 +1,26 @@
+{
+  "challenge_module": "EdgeChallenge",
+  "solution_module": "EdgeSolution",
+  "theorem_names": [
+    "AndersonEdge.thm1",
+    "AndersonEdge.thm2",
+    "AndersonEdge.thm3",
+    "AndersonEdge.cor4",
+    "AndersonEdge.cor5",
+    "AndersonEdge.thm6",
+    "AndersonEdge.thm7",
+    "AndersonEdge.thm8",
+    "AndersonEdge.cor9",
+    "AndersonEdge.thm31",
+    "AndersonEdge.thm33_cor35",
+    "AndersonEdge.thm34",
+    "AndersonEdge.prop37"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
